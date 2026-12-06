@@ -30,6 +30,8 @@ jobs:
           cp -r docs/. _site/
           rm -rf _site/lineart/raw _site/lineart/node_modules
 
+      - name: Add the 404 page of the lamplighter
+        run: cp "$GITHUB_WORKSPACE/.github/pages-404.html" "$GITHUB_WORKSPACE/_site/404.html"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
